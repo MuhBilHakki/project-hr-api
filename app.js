@@ -11,7 +11,8 @@ const { globalResponseHandler } = require("./src/utils/response");
 
 // 3. Controllers, Routes & Configurations
 const departmentController = require("./src/controllers/departmentController");
-const regionsController = require("./src/controllers/regionsController");
+const regionsController = require("./src/controllers/regionsController"); // Challenge
+const regionController = require("./src/controllers/regionController");
 const countriesController = require("./src/controllers/countriesController");
 const appConfig = require("./src/config/appConfig");
 const routes = require("./routes/index");
@@ -59,14 +60,18 @@ app.delete(
   departmentController.remove,
 );
 
-// Routing Regions
+// Routing Regions Day02
+app.get(`${appConfig.api.prefix}/regions/countries`, regionController.getRegionsWithCountries);
+app.post(`${appConfig.api.prefix}/regions/countries`, regionController.createCountries);
+
+// Routing Regions Challenge
 app.get(`${appConfig.api.prefix}/regions`, regionsController.findAll);
 app.get(`${appConfig.api.prefix}/regions/:id`, regionsController.findById);
 app.post(`${appConfig.api.prefix}/regions`, regionsController.create);
 app.put(`${appConfig.api.prefix}/regions/:id`, regionsController.update);
 app.delete(`${appConfig.api.prefix}/regions/:id`, regionsController.delete);
 
-// Routing Countries
+// Routing Countries Challenge
 app.get(`${appConfig.api.prefix}/countries`, countriesController.findAll);
 app.get(`${appConfig.api.prefix}/countries/:id`, countriesController.findById);
 app.post(`${appConfig.api.prefix}/countries`, countriesController.create);
